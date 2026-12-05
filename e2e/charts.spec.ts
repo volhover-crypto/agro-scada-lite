@@ -40,8 +40,8 @@ test('график: выбор тегов, canvas, 2 разных единицы
     await expect(page.getByText('Не более 8 рядов')).toBeVisible()
   }
 
-  // смена периода на 30 дней не ломает график (агрегат 1d — unit-покрыто)
-  await page.getByRole('button', { name: '30 дней' }).click()
+  // смена периода на 30 дн не ломает график (агрегат 1d — unit-покрыто); пресет переименован 26e3b3c
+  await page.getByRole('button', { name: '30 дн' }).click()
   await expect(page.locator('canvas').first()).toBeVisible()
 })
 

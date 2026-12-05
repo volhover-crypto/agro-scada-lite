@@ -88,10 +88,13 @@ test('soil3d: ползунок времени меняет профиль, пе�
   await page.getByRole('button', { name: 'Воспроизвести' }).click()
   await expect(page.getByRole('button', { name: 'Пауза' })).toBeVisible()
 
-  // температурный режим: в моке у поста 1 один датчик температуры — недоступен
+  // температурный режим: у поста 1 несколько датчиков температуры на разных глубинах
+  // (с 30.11, 2e0cd8d) — режим доступен, подсказка о нехватке датчиков не показывается
   const tempBtn = page.getByRole('button', { name: 'Температура' })
-  await expect(tempBtn).toBeDisabled()
-  await expect(tempBtn).toHaveAttribute('title', /≥ 2 датчиков температуры/)
+  await expect(tempBtn).toBeEnabled()
+  await expect(tempBtn).not.toHaveAttribute('title', /датчиков температуры/)
+  await tempBtn.click()
+  await expect(soilCanvas(page)).toBeVisible()
 })
 
 test('пост Н1: нет грунтовых датчиков — подсказка вместо разреза', async ({ page }) => {

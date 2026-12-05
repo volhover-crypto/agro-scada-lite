@@ -54,6 +54,8 @@ test('объекты: переименование сохраняется (PUT),
 test('симулятор: состояние только для чтения, флаги клиента сохраняются', async ({ page }) => {
   await login(page)
   await page.getByRole('link', { name: 'Настройки' }).click()
+  // «Симулятор» — подвкладка раздела «Работа объектов» (T16, 9157ad6)
+  await page.getByRole('tab', { name: 'Работа объектов' }).click()
   await page.getByRole('tab', { name: 'Симулятор' }).click()
 
   await expect(page.getByTestId('sim-state')).toContainText('Выключен')
