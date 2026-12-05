@@ -7,6 +7,7 @@ import { useApproveRule, useCreateRule, useRules, useUpdateRule } from '@/api/en
 import { useSchedules } from '@/api/endpoints/schedules'
 import { useTagValues } from '@/api/endpoints/tags'
 import { ru } from '@/i18n/ru'
+import { ListError } from '@/widgets/ListError'
 import { formatDateTimeRu } from '@/lib/time'
 import { RuleWizard, type RuleDraft, type TagOption } from './RuleWizard'
 import { buildCatalog } from './overview-helpers'
@@ -33,7 +34,7 @@ function useQueryChannels() {
 }
 
 export function RulesPage() {
-  const { data: rules } = useRules()
+  const { data: rules, isError: rulesError, refetch: refetchRules } = useRules()
   const { data: actuators } = useActuators()
   const { data: schedules } = useSchedules()
   const { data: channels } = useQueryChannels()
@@ -118,7 +119,9 @@ export function RulesPage() {
         />
       )}
 
-      {wizard == null && (
+      {wizard == null && rulesError && <ListError onRetry={() => void refetchRules()} />}
+
+      {wizard == null && !rulesError && (
         <RuleList
           rules={(rules ?? []) as RuleT[]}
           defs={defs}

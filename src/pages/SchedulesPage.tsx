@@ -8,6 +8,7 @@ import {
   type CreateScheduleResult,
 } from '@/api/endpoints/schedules'
 import { ru } from '@/i18n/ru'
+import { ListError } from '@/widgets/ListError'
 import { defLabel } from './rules-helpers'
 import { daysLabel, durationShort, isApprovedRule, ruleStatusLabel } from './rules-helpers'
 import s from './rules.module.css'
@@ -25,7 +26,7 @@ type CommandDefT = components['schemas']['CommandDef']
 const DAY_CHIPS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс']
 
 export function SchedulesPage() {
-  const { data: schedules } = useSchedules()
+  const { data: schedules, isError: schedulesError, refetch: refetchSchedules } = useSchedules()
   const { data: actuators } = useActuators()
   const approve = useApproveSchedule()
   const create = useCreateSchedule()
@@ -104,7 +105,8 @@ export function SchedulesPage() {
           onCancel={() => setForm(null)}
         />
       )}
-      {form == null && (
+      {form == null && schedulesError && <ListError onRetry={() => void refetchSchedules()} />}
+      {form == null && !schedulesError && (
         <ScheduleList
           schedules={(schedules ?? []) as ScheduleT[]}
           defs={defs}

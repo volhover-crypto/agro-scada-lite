@@ -4,6 +4,7 @@ import type { components } from '@/api/types.gen'
 import { useAckAlarm, useAlarms } from '@/api/endpoints/alarms'
 import { useObjects } from '@/api/endpoints/objects'
 import { ru } from '@/i18n/ru'
+import { ListError } from '@/widgets/ListError'
 import { formatDateTimeRu, formatTimeRu } from '@/lib/time'
 import {
   DEFAULT_FILTERS,
@@ -52,7 +53,7 @@ function useIsMobile(): boolean {
 }
 
 export function AlarmsPage() {
-  const { data: alarms } = useAlarms()
+  const { data: alarms, isError: alarmsError, refetch: refetchAlarms } = useAlarms()
   const { data: objects } = useObjects()
   const [filters, setFilters] = useState(DEFAULT_FILTERS)
 
@@ -114,7 +115,9 @@ export function AlarmsPage() {
         </select>
       </div>
 
-      {list.length === 0 ? (
+      {alarmsError ? (
+        <ListError onRetry={() => void refetchAlarms()} />
+      ) : list.length === 0 ? (
         <p className={s.empty}>{ru.alarms.empty}</p>
       ) : isMobile ? (
         /* Телефон: карточки */

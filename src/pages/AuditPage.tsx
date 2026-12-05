@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { components } from '@/api/types.gen'
 import { useAudit } from '@/api/endpoints/audit'
 import { ru } from '@/i18n/ru'
+import { ListError } from '@/widgets/ListError'
 import { formatDateTimeRu } from '@/lib/time'
 import {
   AUDIT_ENTITIES,
@@ -31,7 +32,7 @@ export function AuditPage() {
   const [offset, setOffset] = useState(0)
 
   const bounds = periodBounds(fromDate || null, toDate || null)
-  const { data, isFetching } = useAudit({
+  const { data, isFetching, isError, refetch } = useAudit({
     from: bounds.from,
     to: bounds.to,
     entity: entity || null,
@@ -111,7 +112,9 @@ export function AuditPage() {
         </label>
       </div>
 
-      {list.length === 0 ? (
+      {isError ? (
+        <ListError onRetry={() => void refetch()} />
+      ) : list.length === 0 ? (
         <p className={s.empty}>{isFetching ? ru.widgets.noData : ru.audit.empty}</p>
       ) : (
         <table className={s.table}>
