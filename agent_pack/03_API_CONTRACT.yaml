@@ -1,12 +1,13 @@
 openapi: 3.0.3
 info:
   title: Agro-SCADA Lite — API дашборда (n8n webhooks)
-  version: 1.0.0
+  version: 1.0.1
   description: |
     Единственный источник правды для фронтенда. Базовый путь /webhook.
     Все ответы JSON, время ISO 8601 с поясом. Авторизация — Bearer-токен из /auth/login.
     Ошибка: { "error": { "code": "...", "message": "..." } }.
     Источник: 08_BACKEND_HANDOFF v1 (+ BR-1, BR-2). Дата: 20.11.2026.
+    1.0.1 (05.12.2026): в enum Object.object_type добавлено значение meteo — он уже используется во фронте, но в контракте отсутствовал. Пакет v1.1 (docs/CONTRACT_REQUESTS.md) в эту правку не входит.
 servers:
   - url: /webhook
 security:
@@ -34,7 +35,7 @@ components:
         id: { type: integer }
         farm_id: { type: integer }
         name: { type: string, example: "Насосная-1" }
-        object_type: { type: string, enum: [vineyard, orchard, greenhouse, pump_station, field, other] }
+        object_type: { type: string, enum: [vineyard, orchard, greenhouse, pump_station, field, meteo, other] }
         lat: { type: number }
         lon: { type: number }
         tz: { type: string, example: Europe/Moscow }
